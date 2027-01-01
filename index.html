@@ -214,7 +214,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:36px;line-height:1.6}
     <div class="notegrid">
       <div class="note-card"><h3>🥗 Salad at every base</h3><p>2 Lettuce + 2 Tomato plantations per base keeps the whole crew on Salad: <b>+30% work speed</b>. Feed Box is salad-only, backed by a Cold Food Box so nothing spoils.</p></div>
       <div class="note-card"><h3>📦 Guild Chest is hands-off</h3><p>Pals can't use the Guild Chest, so reserve it for cake, materials and ingots — the stuff you move between bases yourself.</p></div>
-      <div class="note-card"><h3>🔒 Lock the side jobs</h3><p>Use the Monitoring Stand to switch off secondary jobs, so specialists stay on their bucket instead of wandering off to haul or chop.</p></div>
+      <div class="note-card"><h3>🔒 Lock the side jobs</h3><p>Use the Monitoring Stand to switch off secondary jobs, so specialists stay on their bucket instead of wandering off to haul or chop. One deliberate exception: Splatterina keep <b>Lumbering 3 as a fallback</b> (Handiwork first), so idle time at Base 1 becomes wood at the Logging Site.</p></div>
       <div class="note-card"><img data-palimg="shroomer-noct" alt="Shroomer Noct"><h3>🍄 Shroomer Noct &amp; SAN</h3><p>Its aura cuts SAN drain by <b>10%</b> (<b>15%</b> at 4★) and stacks. It started only on Base 1 because of the 20-slot cap; now Bases 2 and 3 have one too. Base 4: if SAN bites there, swap Prunelia ×2 → ×1 and add one.</p></div>
       <div class="note-card"><img data-palimg="grizzbolt" alt="Grizzbolt"><h3>⚡ Power upgrades</h3><p>Condense Grizzbolt to 4★ for <b>Electricity 6</b> — that meets the Ancient Power Generator requirement. Optional: a Puffolt at Base 2 adds +1 Electricity to everyone there.</p></div>
       <div class="note-card"><img data-palimg="helzephyr-lux" alt="Helzephyr Lux"><h3>🌙 Day / night power</h3><p>Grizzbolt (Electricity 5) covers the day shift; nocturnal Helzephyr Lux (Electricity 4) keeps generators fed overnight, so production never stalls at sundown.</p></div>
@@ -244,16 +244,18 @@ var JOBS = {
 };
 function P(name, img, n, note, moon){ return {name:name, img:img, n:n, note:note||"", moon:!!moon}; }
 var BASES = [
- { id:1, title:"Crafting & Assembly", blurb:"The factory floor. Five nocturnal Splatterina run handiwork and medicine around the clock; everything else exists to feed, power and haul for them.",
+ { id:1, title:"Crafting & Assembly", blurb:"The factory floor, right-sized. Three nocturnal Splatterina run handiwork and medicine, a ranch pair produces between queues, and everything else exists to feed, power and haul for them.",
    buckets:[
-    {job:"handi", span:"wide", sub:"Handiwork 6 · Medicine 5 · nocturnal", pals:[P("Splatterina","splatterina",5,"4 crafting + 1 medicine. Lock Lumbering & Transporting.",1)],
-     note:"<b>×5 total:</b> four on assembly lines, one dedicated to medicine — all five keep working overnight."},
+    {job:"handi", span:"wide", sub:"Handiwork 6 · Medicine 5 · nocturnal", pals:[P("Splatterina","splatterina",3,"2 crafting + 1 medicine. Handiwork first, Lumbering 3 fallback.",1)],
+     note:"<b>×3 total:</b> two crafting, one dedicated to medicine — all three keep working overnight. Extra Splatterina live in the Palbox; deploy them for legendary-schematic crafts. <b>Queue in parallel:</b> an assembly line takes max 3 Handiwork Pals, so run spheres, weapons + ammo, intermediates and medicine on separate lines instead of one giant queue. <b>Standing queues:</b> capture-tier spheres, ammo, Circuit Boards, Polymer, Carbon Fiber, Computers, Bio Batteries and a medicine stockpile."},
     {job:"kindle", pals:[P("Jormuntide Ignis","jormuntide-ignis",2,"Furnaces & cooking")]},
     {job:"elec", span:"half", sub:"24-hour coverage", pals:[P("Grizzbolt","grizzbolt",2,"Day shift · Electricity 5"),P("Helzephyr Lux","helzephyr-lux",2,"Night shift · Electricity 4",1)]},
     {job:"trans", pals:[P("Knocklem","knocklem",3,"Hauls ingredients & finished goods")]},
     {job:"cool", pals:[P("Whalaska","whalaska",1,"Cold Food Box / fridge")]},
     {job:"salad", span:"half", sub:"2 Tomato + 2 Lettuce plantations", pals:[P("Lyleen","lyleen",1,"Planting & gathering"),P("Jormuntide","jormuntide",1,"Watering")]},
-    {job:"aura", span:"half", sub:"Passive boosts, no station needed", pals:[P("Ribbuny","ribbuny",1,"+1 Handiwork"),P("Wumpo","wumpo",1,"+1 Transporting"),P("Shroomer Noct","shroomer-noct",1,"−10% SAN drain",1)]}
+    {job:"aura", span:"half", sub:"Passive boosts, no station needed", pals:[P("Ribbuny","ribbuny",1,"+1 Handiwork"),P("Wumpo","wumpo",1,"+1 Transporting"),P("Shroomer Noct","shroomer-noct",1,"−10% SAN drain",1)]},
+    {job:"ranch", span:"half", sub:"Moved from Base 3 · produces between queues", pals:[P("Dumud Gild","dumud-gild",1,"HQ Pal Oil & gold"),P("Sibelyx Primo","sibelyx-primo",1,"HQ Cloth")],
+     note:"<b>Continuous producers:</b> ranch drops arrive whether or not a crafting queue is running. Between queues, Splatterina fall back to <b>Lumbering 3</b> at the Logging Site (Handiwork first in the Monitoring Stand), and Jormuntide can run a Crusher background queue — Paldium Fragments and Cement — between salad watering."}
    ]},
  { id:2, title:"Mining, Oil & Smelting", blurb:"Built on crude-oil nodes. Oil extractors are the biggest power draw in the game, so this base gets the full day/night electricity crew — no exceptions.",
    buckets:[
@@ -268,14 +270,15 @@ var BASES = [
     {job:"trans", span:"half", pals:[P("Knocklem","knocklem",2,"Ore & ingot hauling"),P("Wumpo","wumpo",1,"+1 Transporting aura")]},
     {job:"aura", pals:[P("Shroomer Noct","shroomer-noct",1,"−10% SAN drain",1)]}
    ]},
- { id:3, title:"Pasture + Raid Hybrid", blurb:"15 permanent residents, 5 slots kept empty on purpose. Ranches and storage on one side, open flat raid arena on the other — and store nothing irreplaceable here.",
+ { id:3, title:"Pasture + Raid Hybrid", blurb:"13 permanent residents, 7 slots kept empty on purpose. Ranches and storage on one side, open flat raid arena on the other — and store nothing irreplaceable here.",
    buckets:[
     {job:"ranch", span:"full", sub:"Passive drops while you do anything else", pals:[
-      P("Dumud Gild","dumud-gild",3,"HQ Pal Oil & gold"),
-      P("Sibelyx Primo","sibelyx-primo",2,"HQ Cloth"),
+      P("Dumud Gild","dumud-gild",2,"HQ Pal Oil & gold"),
+      P("Sibelyx Primo","sibelyx-primo",1,"HQ Cloth"),
       P("Surfent","surfent",1,"Leather"),
       P("Melpaca","melpaca",1,"Wool"),
-      P("Vixy","vixy",1,"Pal Spheres")]},
+      P("Vixy","vixy",1,"Pal Spheres")],
+     note:"One Dumud Gild and one Sibelyx Primo moved to Base 1, where their drops keep the factory earning between crafting queues."},
     {job:"salad", span:"half", sub:"2 Tomato + 2 Lettuce plantations", pals:[
       P("Lyleen","lyleen",1,"Planting & gathering"),
       P("Jormuntide","jormuntide",1,"Watering"),
@@ -285,8 +288,8 @@ var BASES = [
       P("Cinnamoth","cinnamoth",1,"Farming aura"),
       P("Shroomer Noct","shroomer-noct",1,"−10% SAN drain",1)]},
     {job:"trans", pals:[P("Knocklem","knocklem",1,"Collects ranch drops")]},
-    {job:"flex", span:"wide", sub:"Batch-Change in a raid squad when needed", flex:5,
-     note:"Five deliberately empty slots. Swap a raid squad in for boss fights, swap them back out after — the pasture crew never has to move."}
+    {job:"flex", span:"wide", sub:"Batch-Change in a raid squad when needed", flex:7,
+     note:"Seven deliberately empty slots. Swap a raid squad in for boss fights, swap them back out after — the pasture crew never has to move."}
    ]},
  { id:4, title:"Breeding + Extravagant Vegetable Cake", blurb:"The cake factory. Every plantation and ranch slot here feeds one recipe, and the breeding parents get fed first.",
    buckets:[
@@ -314,23 +317,26 @@ var BASES = [
 function Z(job,label,dim,note,shapes,lx,ly,fs){ return {job:job,label:label,dim:dim,note:note,shapes:shapes,lx:lx,ly:ly,fs:fs||12}; }
 var PLANS = {
 1:{ theme:"🏭 Metal / futuristic factory + glass",
-  intro:"Two floors inside one circle: heavy, hot and noisy on the ground; assembly up top where the hauler lanes stay straight. Tap any zone for its rule.",
+  intro:"Two floors inside one circle: heavy, hot and noisy on the ground; assembly up top where the hauler lanes stay straight — plus a ranch corner and Logging Site along the south edge, so the base produces between crafting queues. Tap any zone for its rule.",
   loc:{ name:"📍 Windswept Hills / Plateau of Beginnings", coords:"233, -488",
     why:"<b>Why here:</b> a flat central plateau near fast travel, and this base needs no natural nodes at all — so it's the one base where you pick purely for the view. It's home; make it look like it.",
     caveat:"<b>Caveat:</b> check the full circle is flat before committing (the Palbox needs ≤~15°), and raids can path in here — a perimeter wall with one gate, or just accept the occasional visit." },
   rules:[
     "<b>Storage core dead center (3×3):</b> Palbox, Guild Chest and main storage. Every station sits around it, so Knocklem hauler lanes are short and straight in every direction.",
     "<b>Ground floor south edge:</b> furnaces and generators in one hot row, away from beds. Kitchen + Feed Box on the east side, next to the salad loop.",
-    "<b>Upper floor (4 walls high, 2-wide stairs):</b> assembly lines in two rows with a 2-tile central aisle; medicine bench in its own corner so Splatterina #5 isn't crossing traffic.",
+    "<b>Upper floor (4 walls high, 2-wide stairs):</b> assembly lines in two rows with a 2-tile central aisle; medicine bench in its own corner so the medicine Splatterina isn't crossing traffic. Queue lines in parallel — max 3 Handiwork Pals per line.",
     "<b>Salad on the roof:</b> 2 Tomato + 2 Lettuce on a glass greenhouse terrace — plantations don't care about height, and it frees the ground floor entirely.",
-    "<b>North wing stays quiet:</b> beds + Hot Springs together, within ~9 tiles of the work floors or Pals will skip the spring."],
+    "<b>North wing stays quiet:</b> beds + Hot Springs together, within ~9 tiles of the work floors or Pals will skip the spring.",
+    "<b>Ranch corner + Logging Site (south edge):</b> Dumud Gild + Sibelyx Primo produce HQ Pal Oil, gold and HQ Cloth continuously. Splatterina fall back to Lumbering 3 here when no line is running, and the Crusher by the storage core runs Paldium Fragments / Cement as a background queue for Jormuntide."],
   zones:[
     Z("flex","Beds + Hot Springs","north wing · 12×3","Quiet north wing: beds and springs together, still within ~9 tiles of the assembly floor so Pals actually use them.",[{t:"r",x:-6,y:-8,w:12,h:2.6}],0,-6.7),
-    Z("handi","Assembly hall","upper floor · 7×7","Upper floor, 4 walls high with 2-wide stairs. Two rows of assembly lines, 2-tile central aisle, medicine bench in the corner. Ribbuny's +1 Handiwork aura covers the whole hall from anywhere in it.",[{t:"r",x:-7.6,y:-5,w:7,h:7}],-4.1,-1.5),
+    Z("handi","Assembly hall","upper floor · 7×7","Upper floor, 4 walls high with 2-wide stairs. Two rows of assembly lines, 2-tile central aisle, medicine bench in the corner. Queue in parallel — spheres, weapons + ammo, intermediates, medicine — since each line takes max 3 Handiwork Pals. Ribbuny's +1 Handiwork aura covers the whole hall.",[{t:"r",x:-7.6,y:-5,w:7,h:7}],-4.1,-1.5),
     Z("salad","Greenhouse terrace","roof · 7×4","2 Tomato + 2 Lettuce under glass on the roof terrace. Lyleen + Jormuntide commute up; the salad comes down to the Feed Box.",[{t:"r",x:0.6,y:-5,w:7,h:4}],4.1,-3),
     Z("kindle","Kitchen + Feed Box","east · 7×3","Cooking and the salad-only Feed Box on the east side, one short hop from the greenhouse stairs and the storage core.",[{t:"r",x:0.6,y:-0.6,w:7,h:3.2}],4.1,1),
-    Z("kindle","Furnaces","south row · 7×4","Furnaces along the south arc — heat and Jormuntide Ignis traffic kept away from beds and benches.",[{t:"r",x:-7.6,y:2.6,w:7,h:3.8}],-4.1,4.5),
-    Z("elec","Generators","south row · 7×4","Generators beside the furnaces on the south edge. Grizzbolt by day, Helzephyr Lux by night; leave headroom for an Ancient Power Generator later.",[{t:"r",x:0.6,y:2.6,w:7,h:3.8}],4.1,4.5),
+    Z("kindle","Furnaces","south row · 7×3","Furnaces along the south arc — heat and Jormuntide Ignis traffic kept away from beds and benches.",[{t:"r",x:-7.6,y:2.6,w:7,h:3}],-4.1,4.1),
+    Z("elec","Generators","south row · 7×3","Generators beside the furnaces on the south edge. Grizzbolt by day, Helzephyr Lux by night; leave headroom for an Ancient Power Generator later.",[{t:"r",x:0.6,y:2.6,w:7,h:3}],4.1,4.1),
+    Z("ranch","Ranch corner","Dumud + Sibelyx","Small ranch corner on the southwest arc — Dumud Gild (HQ Pal Oil & gold) and Sibelyx Primo (HQ Cloth), moved from Base 3. Continuous drops between crafting queues; the footprint can overhang the circle's edge.",[{t:"r",x:-6,y:5.8,w:5.7,h:2.5}],-3.15,7,11),
+    Z("lumber","Logging Site","idle-time wood","Splatterina's fallback job: Lumbering 3, with Handiwork set first in the Monitoring Stand. When no assembly line is running, idle time becomes wood for boards and charcoal instead of standing around.",[{t:"r",x:0.3,y:5.8,w:5.7,h:2.5}],3.15,7,11),
     Z("trans","Storage core","center · 3×3","Palbox + Guild Chest + main storage at the exact center. Chests also sit beside each production cluster — this core is for what you move between bases yourself.",[{t:"r",x:-1.5,y:-1.5,w:3,h:3}],0,2.15,10.5)
   ]},
 2:{ theme:"🌋 Volcanic fortress — black stone, red glow",
@@ -357,22 +363,22 @@ var PLANS = {
     Z("trans","Crusher + storage ring","center · 3.4×3.4","Crusher and storage ringing the Palbox. Jormuntide waters the crusher and the salad; Knocklem ×2 + Wumpo haul ore in and ingots out.",[{t:"r",x:-1.7,y:-1.7,w:3.4,h:3.4}],0,2.35,10.5)
   ]},
 3:{ theme:"🐑 Ranch / Japanese courtyard — wood + stone",
-  intro:"The circle split clean in half: a working pasture west, a deliberately empty arena east. The Palbox sits on the dividing line. Tap any zone for its rule.",
+  intro:"A working pasture west, a deliberately empty arena east — and after moving a ranch pair to Base 1, the arena is now the bigger share: 13 permanent residents, 7 flex slots. The Palbox sits on the dividing line. Tap any zone for its rule.",
   loc:{ name:"📍 Windswept Hills basin — your flattest plateau", coords:"pick for flatness",
     why:"<b>Why here:</b> this base wants one thing — <b>wide, flat grassland with a single raid approach</b> you can funnel. Scenery is secondary; a boring plateau you can see across beats a pretty hillside every raid.",
-    caveat:"<b>Caveat:</b> assume the east half gets wrecked eventually. Store nothing irreplaceable here — ranch drops and salad only, valuables live at Base 1." },
+    caveat:"<b>Caveat:</b> assume the east side gets wrecked eventually. Store nothing irreplaceable here — ranch drops and salad only, valuables live at Base 1." },
   rules:[
-    "<b>West half works, east half fights.</b> Everything that matters — ranches, salad, beds, storage — sits west of the dividing wall.",
-    "<b>Two Ranches side by side</b> in the northwest; their footprints are huge and can sit half-over the circle's edge without losing function.",
-    "<b>East half stays completely bare:</b> flat raid arena, no structures to repair, nothing to lose. Batch-Change the 5 flex slots into a raid squad when a boss comes.",
+    "<b>West side works, east side fights.</b> Everything that matters — ranches, salad, beds, storage — sits west of the dividing wall.",
+    "<b>Two Ranches side by side</b> in the northwest, a little tighter now that one Dumud Gild and one Sibelyx Primo live at Base 1; their footprints are huge and can sit half-over the circle's edge without losing function.",
+    "<b>East side stays completely bare:</b> flat raid arena, no structures to repair, nothing to lose. Batch-Change the 7 flex slots into a raid squad when a boss comes.",
     "<b>Palbox on the dividing line,</b> defensive wall arc + gate funneling raiders into the arena, turrets mounted on the dividing wall itself.",
     "<b>Flex staging near the Palbox</b> so the raid squad swaps in and out without crossing the pasture."],
-  decor:'<line x1="180" y1="26" x2="180" y2="334" stroke="var(--trans)" stroke-width="5" stroke-dasharray="10 6" opacity=".85"/><circle cx="180" cy="86" r="7" fill="var(--trans)"/><circle cx="180" cy="274" r="7" fill="var(--trans)"/><polygon points="340,138 340,222 298,180" fill="none" stroke="var(--trans)" stroke-width="2.5" stroke-dasharray="6 5"/>',
+  decor:'<line x1="158" y1="26" x2="158" y2="334" stroke="var(--trans)" stroke-width="5" stroke-dasharray="10 6" opacity=".85"/><circle cx="158" cy="86" r="7" fill="var(--trans)"/><circle cx="158" cy="274" r="7" fill="var(--trans)"/><polygon points="340,138 340,222 298,180" fill="none" stroke="var(--trans)" stroke-width="2.5" stroke-dasharray="6 5"/>',
   zones:[
-    Z("ranch","2× Ranch","8×6 · can overhang","Both Ranches side by side in the northwest — Dumud Gild, Sibelyx Primo, Surfent, Melpaca and Vixy all graze here. Ranch footprints can hang half-over the circle's edge.",[{t:"r",x:-8.4,y:-8.4,w:8.4,h:6.2}],-4.2,-5.3),
-    Z("salad","Salad plots","2 Tomato + 2 Lettuce","The usual salad loop, mid-west: Lyleen, Jormuntide, Jormuntide Ignis cooking, Whalaska cooling. Cinnamoth + Shroomer Noct auras cover the whole pasture from here.",[{t:"r",x:-8.4,y:-1.8,w:8.4,h:4.2}],-4.2,0.3),
-    Z("flex","Beds · feed · storage","southwest","Beds, Feed Box, Hot Spring and drop storage in the southwest — Knocklem collects ranch drops to here, well away from the arena.",[{t:"r",x:-8.4,y:2.8,w:8.4,h:5.6}],-4.2,5.6),
-    Z("flex","RAID ARENA","east half · keep bare","Completely bare and flat on purpose. Raiders funnel through the east gate into open ground where your 5 flex-slot squad meets them — nothing here can be destroyed because nothing is here.",[{t:"r",x:0,y:-8.4,w:8.4,h:16.8}],4.2,-1,15)
+    Z("ranch","2× Ranch","7×5.6 · can overhang","Both Ranches side by side in the northwest, slightly smaller since one Dumud Gild and one Sibelyx Primo moved to Base 1 — Dumud Gild ×2, Sibelyx Primo, Surfent, Melpaca and Vixy graze here. Ranch footprints can hang half-over the circle's edge.",[{t:"r",x:-8.4,y:-8.4,w:7.2,h:5.6}],-4.8,-5.6),
+    Z("salad","Salad plots","2 Tomato + 2 Lettuce","The usual salad loop, mid-west: Lyleen, Jormuntide, Jormuntide Ignis cooking, Whalaska cooling. Cinnamoth + Shroomer Noct auras cover the whole pasture from here.",[{t:"r",x:-8.4,y:-2.6,w:7.2,h:4.2}],-4.8,-0.5),
+    Z("flex","Beds · feed · storage","southwest","Beds, Feed Box, Hot Spring and drop storage in the southwest — Knocklem collects ranch drops to here, well away from the arena.",[{t:"r",x:-8.4,y:1.8,w:7.2,h:6.6}],-4.8,5.1,11),
+    Z("flex","RAID ARENA","east · 7 flex slots · keep bare","Completely bare and flat on purpose, and bigger than before. Raiders funnel through the east gate into open ground where your 7 flex-slot squad meets them — nothing here can be destroyed because nothing is here.",[{t:"r",x:-1.2,y:-8.4,w:9.6,h:16.8}],3.6,-1,15)
   ]},
 4:{ theme:"🌸 Japanese estate + glass greenhouse",
   intro:"Breeding farms arc along the south, cake crops stack on a raised glass deck, and every path is 2 tiles wide — the parents are big. Tap any zone for its rule.",
@@ -415,7 +421,7 @@ function planSvg(base, plan){
     var dots = "";
     if(base.id===2 && i===2) dots = [[-7.4,-2.6],[-7.9,0.4],[-7.2,3.2]].map(function(d){
       return '<circle cx="'+px(d[0])+'" cy="'+px(d[1])+'" r="8" fill="#1f2937" stroke="#fff" stroke-width="2"/>'; }).join("");
-    if(base.id===3 && i===3) dots = '<text x="'+px(4.2)+'" y="'+px(1.6)+'" font-size="11" text-anchor="middle" fill="var(--muted)" font-weight="700" font-family="Public Sans,sans-serif">gate funnel →</text>';
+    if(base.id===3 && i===3) dots = '<text x="'+px(3.6)+'" y="'+px(1.6)+'" font-size="11" text-anchor="middle" fill="var(--muted)" font-weight="700" font-family="Public Sans,sans-serif">gate funnel →</text>';
     return '<g class="zone" tabindex="0" role="button" data-zone="'+base.id+':'+i+'" style="--c:'+JOBS[z.job].c+'" aria-label="'+z.label+', '+z.dim+'">'
       + shapes + dots
       + '<text x="'+px(z.lx)+'" y="'+(px(z.ly)-2-((z.label.split("\n").length-1)*7))+'" font-size="'+z.fs+'" text-anchor="middle">'
